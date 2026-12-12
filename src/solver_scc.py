@@ -1,6 +1,7 @@
-def solve_2sat(n, comp):
-    """Повертає {k: True/False} або None, якщо формула нездійсненна."""
+from scc import build_graph, find_components, read_cnf
 
+def find_assignment(n, comp):
+    """Повертає {k: True/False} або None, якщо формула нездійсненна."""
     result = {}
     for k in range(1, n + 1):
         if comp[k] == comp[-k]:
@@ -29,7 +30,10 @@ def scc(parsed):
         return None
     n, clauses = parsed
 
-    result = solve_2sat(n, clauses)
+    graph = build_graph(n, clauses)
+    comp = find_components(graph)
+    result = find_assignment(n, comp)
+
     if result is None:
         print("UNSATISFIABLE: формула не має розв'язку")
         return None
@@ -44,4 +48,4 @@ def scc(parsed):
 
 
 if __name__ == "__main__":
-    scc()
+    scc(read_cnf(path))
