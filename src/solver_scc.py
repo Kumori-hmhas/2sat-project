@@ -1,4 +1,5 @@
-from scc import build_graph, find_components, read_cnf
+from scc import build_graph, find_components
+from parser import read_cnf
 
 def find_assignment(n, comp):
     """Повертає {k: True/False} або None, якщо формула нездійсненна."""
@@ -48,4 +49,6 @@ def scc(parsed):
 
 
 if __name__ == "__main__":
+    path = input("Введіть шлях до файлу: ")
     scc(read_cnf(path))
+    
