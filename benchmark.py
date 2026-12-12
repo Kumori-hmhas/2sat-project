@@ -2,6 +2,8 @@
 import time
 import random
 import matplotlib.pyplot as plt
+from graph import build_graph
+from solver_scc import find_assignment as scc_assignment
 
 def measure_time(algorithm, n, clauses):
     """Measure the execution time of the given algorithm."""
@@ -23,19 +25,18 @@ def generate_formula(n, m):
     return clauses
 
 
-def compare_algorithms(warshall, scc):
+def compare_algorithms(warshall, scc, sizes):
     """Compare the execution times of two algorithms."""
-    sizes = [10, 20, 50, 100]   #кількість змінних
-    warshall_sizes = []
-    scc_sizes = []
+    warshall_times = []
+    scc_times = []
     for n in sizes:
         m = 2 * n # кількість умов
         clauses = generate_formula(n, m)
         warshall_time = measure_time(warshall, n, clauses)# замінити на потрібну назву функції
         scc_time = measure_time(scc, n, clauses)# замінити на потрібну назву функції
-        warshall_sizes.append(warshall_time)
-        scc_sizes.append(scc_time)
-    return sizes, warshall_sizes, scc_sizes
+        warshall_times.append(warshall_time)
+        scc_times.append(scc_time)
+    return sizes, warshall_times, scc_times
 
 
 def plot_results(sizes, warshall_times, scc_times):
@@ -49,9 +50,3 @@ def plot_results(sizes, warshall_times, scc_times):
     plt.title("Порівняння швидкості алгоритмів")
     plt.legend()
     plt.show()
-
-# plot_results(
-#     [10, 20, 50, 100],
-#     [0.1, 0.3, 0.8, 2.5],
-#     [0.01, 0.05, 0.1, 0.2]
-# )
