@@ -33,8 +33,8 @@ def scc(parsed):
     n, clauses = parsed
 
     graph = build_graph(n, clauses)
-    clauses = find_components(graph)
-    result = find_assignment(n, clauses)
+    comp = find_components(graph)
+    result = find_assignment(n, comp)
 
     if result is None:
         print("UNSATISFIABLE: формула не має розв'язку")
