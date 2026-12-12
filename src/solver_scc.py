@@ -1,4 +1,5 @@
-from scc import build_graph, find_components
+from graph import build_graph
+from scc import find_components
 from parser import read_cnf
 
 def find_assignment(n, comp):
