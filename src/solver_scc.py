@@ -3,11 +3,9 @@ from scc import find_components
 from parser import read_cnf
 
 def find_assignment(n, clauses):
-    """Повертає {k: True/False} або None, якщо формула нездійсненна."""
     graph = build_graph(n, clauses)
     comp = find_components(graph)
     result = {}
-
     for k in range(1, n + 1):
         if comp[k] == comp[-k]:
             return None
@@ -34,17 +32,13 @@ def scc(parsed):
     if parsed is None:
         return None
     n, clauses = parsed
-
     result = find_assignment(n, clauses)
-
     if result is None:
         print("UNSATISFIABLE: формула не має розв'язку")
         return None
-
     if not check(clauses, result):
         print("Помилка: знайдене присвоєння не задовольняє формулу")
         return None
-
     print("SATISFIABLE")
     for k in range(1, n + 1):
         print(f"x{k} = {result[k]}")
