@@ -1,7 +1,6 @@
 import random
 
 from warshall import find_assignment as warshall
-from graph import build_graph
 from solver_scc import find_assignment as scc
 
 
@@ -15,5 +14,5 @@ def test_same_answers():
             b = random.randint(1, n) * random.choice([1, -1])
             clauses.append((a, b))
         answer1 = warshall(n, clauses) is not None
-        answer2 = scc(build_graph(n, clauses)) is not None
+        answer2 = scc(n, clauses) is not None
         assert answer1 == answer2
