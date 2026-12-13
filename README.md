@@ -138,10 +138,16 @@ python3 main.py examples/example1.cnf --algorithm both --output result.txt
 python3 main.py --benchmark --sizes 50 100 200
 ```
 
-Запуск без параметрів відкриває меню:
+Запуск без параметрів відкриває меню (пункт 4 відкриває графічний інтерфейс):
 
 ```bash
 python3 main.py
+```
+
+Графічний інтерфейс можна запустити й напряму:
+
+```bash
+python3 interface.py
 ```
 
 Усі доступні параметри:
