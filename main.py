@@ -7,7 +7,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 from benchmark import compare_algorithms, plot_results
 from parser import read_cnf
 from warshall import find_assignment as warshall
-from solver_scc import scc
 from solver_scc import find_assignment as scc_assignment
 
 def show_menu():
@@ -138,6 +137,9 @@ def main():
             plot_results(sizes, warshall_times, scc_times)
 
         elif args.filename is not None:
+            if not os.path.isfile(args.filename):
+                print("Файл не знайдено:", args.filename)
+                return
             parsed = read_cnf(args.filename)
             if parsed is None:
                 return
