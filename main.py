@@ -2,13 +2,14 @@
 import os
 import sys
 import argparse
+import subprocess
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 from benchmark import compare_algorithms, plot_results
 from parser import read_cnf
 from warshall import find_assignment as warshall
 from solver_scc import scc
-from graph import build_graph
 from solver_scc import find_assignment as scc_assignment
+
 def show_menu():
     """Display the main menu."""
     print("""
@@ -49,9 +50,7 @@ def print_result(result):
             print(f"x{variable} = {value}")
 
 def scc_benchmark(n, clauses):
-    graph = build_graph(n, clauses)
-    result = scc_assignment(graph)
-    return result
+    return scc_assignment(n, clauses)
 
 def get_sizes():
     while True:
@@ -110,7 +109,8 @@ def main():
                     result = warshall(n, clauses)
                     print_result(result)
                 elif choice == '2':
-                    scc(parsed)
+                    result = scc_benchmark(n, clauses)
+                    print_result(result)
             elif choice == '3':
                 sizes = get_sizes()
                 print("Виконується порівняння алгоритмів. Зачекайте...")
@@ -119,7 +119,8 @@ def main():
                 plot_results(sizes, warshall_times, scc_times)
                 continue
             elif choice == '4':
-                pass
+                path = os.path.join(os.path.dirname(__file__), "interface.py")
+                subprocess.run([sys.executable, path])
             elif choice == "5":
                 break
             answer = input("Бажаєте продовжити роботу? (y/n): ").strip().lower()
@@ -142,15 +143,17 @@ def main():
                 return
             n, clauses = parsed
             if args.algorithm == "scc":
-                result = scc(parsed)
+                result = scc_benchmark(n, clauses)
+                print_result(result)
             elif args.algorithm == "warshall":
                 result = warshall(n, clauses)
+                print_result(result)
             elif args.algorithm == "both":
-                result =  scc(parsed), warshall(n, clauses)
-            if args.algorithm == "warshall":
-                print(result)
-            elif args.algorithm == "both":
-                print(result[1])
+                result = scc_benchmark(n, clauses), warshall(n, clauses)
+                print("SCC:")
+                print_result(result[0])
+                print("Warshall:")
+                print_result(result[1])
             if args.output is not None:
                 try:
                     with open(args.output, 'w', encoding = 'utf-8')as file:

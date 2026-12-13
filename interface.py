@@ -1,14 +1,16 @@
 import tkinter as tk
 from tkinter import filedialog
-from main import read_cnf, scc, warshall
+from main import read_cnf, warshall
 from tkinter import messagebox
 from main import compare_algorithms, scc_benchmark, plot_results
 
 def choose_file():
+    """Відкриває вікно для вибору CNF-файла."""
+    filename = filedialog.askopenfilename()
     if filename:
-        filename = filedialog.askopenfilename()
         file_path.set(filename)
 def solve():
+    """Розв'язує формулу обраним алгоритмом та виводить результат."""
     filename = file_path.get()
     selected_algorithm = algorithm.get()
     if not filename:
@@ -20,11 +22,11 @@ def solve():
         return
     n, clauses = parsed
     if selected_algorithm == "scc":
-        result = scc(parsed)
+        result = scc_benchmark(n, clauses)
     elif selected_algorithm == "warshall":
         result = warshall(n, clauses)
     elif selected_algorithm == "both":
-        result = scc(parsed), warshall(n, clauses)
+        result = scc_benchmark(n, clauses), warshall(n, clauses)
     else:
         messagebox.showerror("Помилка", "Невідомий алгоритм")
         return

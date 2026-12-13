@@ -2,8 +2,7 @@
 import time
 import random
 import matplotlib.pyplot as plt
-from graph import build_graph
-from solver_scc import find_assignment as scc_assignment
+
 
 def measure_time(algorithm, n, clauses):
     """Measure the execution time of the given algorithm."""
@@ -32,8 +31,8 @@ def compare_algorithms(warshall, scc, sizes):
     for n in sizes:
         m = 2 * n # кількість умов
         clauses = generate_formula(n, m)
-        warshall_time = measure_time(warshall, n, clauses)# замінити на потрібну назву функції
-        scc_time = measure_time(scc, n, clauses)# замінити на потрібну назву функції
+        warshall_time = measure_time(warshall, n, clauses)
+        scc_time = measure_time(scc, n, clauses)
         warshall_times.append(warshall_time)
         scc_times.append(scc_time)
     return sizes, warshall_times, scc_times
